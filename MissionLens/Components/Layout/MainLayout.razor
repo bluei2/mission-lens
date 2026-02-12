@@ -1,0 +1,28 @@
+@inherits LayoutComponentBase
+
+<div class="page">
+    <div id="app-sidebar" class="sidebar" onmouseenter="if(this.classList.contains('minimized')) this.classList.remove('minimized')">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4">
+            <button type="button" class="hamburger-btn" onclick="document.getElementById('app-sidebar').classList.toggle('minimized')" title="Toggle navigation menu" aria-label="Toggle navigation menu">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-miterlimit="10">
+                    <path d="M4 7h22M4 15h22M4 23h22" />
+                </svg>
+            </button>
+            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
